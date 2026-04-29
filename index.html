@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Devansh</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe4e1;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 85%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        .img-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #d63384;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Keeps them aligned as Yes grows */
+            gap: 15px;
+            flex-wrap: wrap; /* Prevents overlap on small screens */
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        #yesBtn {
+            background-color: #d63384;
+            color: white;
+            z-index: 10; /* Ensures Yes stays on top of other elements */
+        }
+
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        #celebration {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-content">
+        <div class="img-container">
+            <img src="us.jpeg" alt="A photo of us">
+        </div>
+        
+        <h1 id="questionText">Devansh, will you be my boyfriend?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="makeYesBigger()">No</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="container">
+        <div class="img-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIyeW9ueW5wbmM5MDRoM3JmZzR6eXN1Z3JreXN4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif" alt="Success!">
+        </div>
+        <h1 style="color: #d63384;">Best Decision Ever! 🥰 ❤️</h1>
+        <p>Can't wait to see you!</p>
+    </div>
+
+    <script>
+        let yesSize = 1;
+        const messages = [
+            "Are you sure?",
+            "Really sure??",
+            "Think again! 🥺",
+            "But Devansh...",
+            "Please? ❤️",
+            "Click the pink one!"
+        ];
+        let messageIndex = 0;
+
+        function makeYesBigger() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const questionText = document.getElementById('questionText');
+            
+            // Increase the scale of the Yes button
+            yesSize += 0.4;
+            yesBtn.style.transform = `scale(${yesSize})`;
+            
+            // Update the text to be extra persuasive
+            if (messageIndex < messages.length) {
+                noBtn.innerText = messages[messageIndex];
+                messageIndex++;
+            } else {
+                noBtn.innerText = "Okay, fine. Press Yes!";
+            }
+        }
+
+        function celebrate() {
+            // Hide the first container and show the celebration one
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            
+            // Trigger a little phone vibration if possible
+            if (navigator.vibrate) {
+                navigator.vibrate(200);
+            }
+        }
+    </script>
+</body>
+</html>
